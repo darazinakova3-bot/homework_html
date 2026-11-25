@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Домашнє завдання: Модуль 1 — Створення веб-сторінки «Mathematical formulas» :: Web Core HTML5 &amp; CSS3</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 7.5mm 10mm 7.5mm 10mm;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #1e293b;
+      line-height: 1.28;
+      font-size: 8.2pt;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    /* HEADER */
+    .header {
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 5px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .badge-wrap {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 3px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      font-size: 6.7pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .badge-hw { background-color: #4f46e5; color: #ffffff; }
+    .badge-group { background-color: #059669; color: #ffffff; }
+    .badge-amber { background-color: #f59e0b; color: #ffffff; }
+    .badge-subtle { background-color: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    
+    .title {
+      font-size: 13.5pt;
+      font-weight: 900;
+      color: #0f172a;
+      margin: 2px 0 2px 0;
+      line-height: 1.15;
+    }
+    .subtitle {
+      font-size: 8.2pt;
+      color: #64748b;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    /* RULES CARD */
+    .rules-card {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-left: 4px solid #16a34a;
+      border-radius: 5px;
+      padding: 5px 9px;
+      margin-bottom: 6px;
+      font-size: 7.9pt;
+      color: #166534;
+      line-height: 1.35;
+      break-inside: avoid;
+    }
+    .rules-card strong { color: #14532d; }
+
+    /* STEP CARDS */
+    .step-card {
+      border-radius: 5px;
+      border: 1px solid #e2e8f0;
+      border-left: 3.5px solid #4f46e5;
+      background: #ffffff;
+      margin-bottom: 5px;
+      overflow: hidden;
+      break-inside: avoid;
+    }
+    .step-card.step-1 { border-left-color: #4f46e5; }
+    .step-card.step-2 { border-left-color: #0891b2; }
+    .step-card.step-3 { border-left-color: #059669; }
+    .step-card.step-4 { border-left-color: #f59e0b; }
+    .step-card.step-5 { border-left-color: #7c3aed; }
+    .step-card.step-6 { border-left-color: #e11d48; }
+
+    .step-header {
+      padding: 3.5px 8px;
+      background: #f8fafc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .step-1 .step-header { background: #eef2ff; }
+    .step-2 .step-header { background: #ecfeff; }
+    .step-3 .step-header { background: #ecfdf5; }
+    .step-4 .step-header { background: #fffbeb; }
+    .step-5 .step-header { background: #faf5ff; }
+    .step-6 .step-header { background: #fff1f2; }
+
+    .step-title-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-pill {
+      font-size: 6.6pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 1.5px 6px;
+      border-radius: 4px;
+      color: white;
+      background: #4f46e5;
+      letter-spacing: 0.3px;
+    }
+    .step-1 .step-pill { background: #4f46e5; }
+    .step-2 .step-pill { background: #0891b2; }
+    .step-3 .step-pill { background: #059669; }
+    .step-4 .step-pill { background: #d97706; }
+    .step-5 .step-pill { background: #7c3aed; }
+    .step-6 .step-pill { background: #e11d48; }
+
+    .step-name {
+      font-size: 8.6pt;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .step-tag {
+      font-size: 6.6pt;
+      font-weight: 700;
+      color: #64748b;
+      background: white;
+      border: 1px solid #cbd5e1;
+      padding: 1px 6px;
+      border-radius: 10px;
+    }
+
+    .step-body {
+      padding: 4.5px 8px;
+    }
+    ul.action-list {
+      margin: 0;
+      padding-left: 15px;
+      font-size: 7.9pt;
+      color: #334155;
+      line-height: 1.33;
+    }
+    ul.action-list li { margin-bottom: 1.5px; }
+    code {
+      font-family: "JetBrains Mono", Consolas, monospace;
+      background: #f1f5f9;
+      padding: 0.5px 3.5px;
+      border-radius: 3px;
+      font-size: 7.4pt;
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* SECTION TITLES */
+    .sec-heading {
+      font-size: 8.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      background: #f1f5f9;
+      border-left: 3.5px solid #4f46e5;
+      padding: 2.5px 7px;
+      margin: 6px 0 4px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      break-after: avoid;
+    }
+
+    /* CHECKLIST GRID */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 6px;
+      break-inside: avoid;
+    }
+    .check-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #059669;
+      border-radius: 4px;
+      padding: 3.5px 7px;
+      font-size: 7.6pt;
+      color: #334155;
+      line-height: 1.3;
+    }
+    .check-item strong { color: #0f172a; }
+
+    /* TABLES */
+    .hw-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7.5pt;
+      margin-bottom: 5px;
+      break-inside: avoid;
+    }
+    .hw-table th {
+      background: #0f172a;
+      color: #ffffff;
+      text-align: left;
+      padding: 3px 6px;
+      font-weight: 700;
+      font-size: 7pt;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .hw-table td {
+      padding: 2.5px 6px;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      vertical-align: top;
+      line-height: 1.3;
+    }
+    .hw-table tr:nth-child(even) { background: #f8fafc; }
+    .hw-table td.score {
+      font-weight: 800;
+      text-align: center;
+      font-size: 8.2pt;
+      color: #4f46e5;
+      background: #f8fafc;
+    }
+
+    /* AI PROMPT CARD */
+    .prompt-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 5px;
+      padding: 5px 8px;
+      margin: 4px 0 6px 0;
+      font-family: "JetBrains Mono", Consolas, monospace;
+      font-size: 7.2pt;
+      line-height: 1.34;
+      border: 1px solid #334155;
+      white-space: pre-wrap;
+      break-inside: avoid;
+    }
+    .prompt-title {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 6.7pt;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      border-bottom: 1px solid #334155;
+      padding-bottom: 2px;
+      margin-bottom: 3px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* SUBMISSION RESULT BOX */
+    .result-box {
+      background: #f8fafc;
+      border-radius: 4px;
+      border: 1px dashed #64748b;
+      padding: 4px 8px;
+      font-size: 7.7pt;
+      color: #334155;
+      margin-bottom: 5px;
+      line-height: 1.34;
+      break-inside: avoid;
+    }
+    .result-box strong { color: #0f172a; }
+
+    /* FOOTER */
+    .footer {
+      margin-top: 5px;
+      padding-top: 3px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 6.7pt;
+      color: #94a3b8;
+      break-inside: avoid;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div>
+      <div class="badge-wrap">
+        <span class="badge badge-hw">Web Core: HTML5 &amp; CSS3</span>
+        <span class="badge badge-group">Модуль 1 • Домашнє завдання</span>
+        <span class="badge badge-amber">12-бальна шкала оцінювання</span>
+        <span class="badge badge-subtle">Єдиний покроковий маршрут (без поділу на рівні)</span>
+      </div>
+      <h1 class="title">Домашнє завдання: Веб-сторінка «Mathematical formulas»</h1>
+      <p class="subtitle">Практичне закріплення каркаса HTML5, семантичних заголовків h1–h2, степенів sup, індексів sub, HTML Entities, списків та W3C валідації</p>
+    </div>
+  </div>
+
+  <!-- RULES / INSTRUCTIONS -->
+  <div class="rules-card">
+    <strong>📋 Інструкція для студента:</strong> Це практичне завдання єдине для всіх студентів групи (без поділу на рівні). Ваша мета — закріпити знання анатомії HTML5, ієрархії заголовків, роботи зі степенями (<code>&lt;sup&gt;</code>) та індексами (<code>&lt;sub&gt;</code>), вкладеності списків, коректного застосування сутностей (HTML Entities) та валідації коду через офіційний W3C Nu Checker. Виконуйте всі <strong>6 кроків послідовно</strong> у папці <code>module-01/practica/task-03-math-formulas/</code>.
+  </div>
+
+  <!-- 6-STEP ROADMAP -->
+
+  <!-- STEP 1 -->
+  <div class="step-card step-1">
+    <div class="step-header">
+      <div class="step-title-group">
+        <span class="step-pill">Крок 1</span>
+        <span class="step-name">Підготовка робочого простору та базового каркаса HTML5</span>
+      </div>
+      <span class="step-tag">VS Code &amp; Live Server</span>
+    </div>
+    <div class="step-body">
+      <ul class="action-list">
+        <li>Відкрийте робочу папку <code>module-01/practica/task-03-math-formulas</code> у VS Code через меню <code>File ➔ Open Folder...</code>.</li>
+        <li>У файлі <code>index.html</code> згенеруйте каркас через Emmet: введіть символ <code>!</code> та натисніть <code>Enter</code> або <code>Tab</code>.</li>
+        <li>Перевірте обов'язкові атрибути: <code>&lt;!DOCTYPE html&gt;</code> на 1-му рядку, <code>&lt;html lang="uk"&gt;</code>, метатеги <code>charset="UTF-8"</code> та <code>name="viewport"</code>, змістовний <code>&lt;title&gt;Mathematical formulas - Домашнє завдання Модуль 1&lt;/title&gt;</code>. Запустіть Live Server (<code>Go Live</code>).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-card step-2">
+    <div class="step-header">
+      <div class="step-title-group">
+        <span class="step-pill">Крок 2</span>
+        <span class="step-name">Побудова суворої семантичної ієрархії заголовків</span>
+      </div>
+      <span class="step-tag">Семантика h1 &amp; h2</span>
+    </div>
+    <div class="step-body">
+      <ul class="action-list">
+        <li>Створіть єдиний на сторінці головний заголовок першого рівня: <code>&lt;h1&gt;Mathematical formulas&lt;/h1&gt;</code> на початку <code>&lt;body&gt;</code>.</li>
+        <li>Оформіть чотири тематичні математичні блоки заголовками другого рівня <code>&lt;h2&gt;</code>: <code>Linear Equations</code>, <code>Quadratic Equation</code>, <code>The area of a circle (A)</code>, <code>Intersection</code>.</li>
+        <li><em>Залізне правило:</em> на сторінці дозволено лише один <code>&lt;h1&gt;</code>, а перехід до <code>&lt;h2&gt;</code> має бути прямим (без перестрибування рівнів).</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-card step-3">
+    <div class="step-header">
+      <div class="step-title-group">
+        <span class="step-pill">Крок 3</span>
+        <span class="step-name">Верстка формул зі степенями (&lt;sup&gt;) та індексами (&lt;sub&gt;)</span>
+      </div>
+      <span class="step-tag">Степені sup та індекси sub</span>
+    </div>
+    <div class="step-body">
+      <ul class="action-list">
+        <li><strong>Квадратне рівняння:</strong> формула <code>&lt;p&gt;ax&lt;sup&gt;2&lt;/sup&gt; + bx + c = 0&lt;/p&gt;</code>; дискримінант <code>D = b&lt;sup&gt;2&lt;/sup&gt; &amp;minus; 4ac</code>.</li>
+        <li><strong>Корені рівняння:</strong> обов'язково використайте нижній індекс: <code>&lt;p&gt;Корені: x&lt;sub&gt;1&lt;/sub&gt; та x&lt;sub&gt;2&lt;/sub&gt;&lt;/p&gt;</code>.</li>
+        <li><strong>Площа круга:</strong> три формули через <code>&lt;sup&gt;2&lt;/sup&gt;</code>: <code>A = &amp;pi; &amp;times; r&lt;sup&gt;2&lt;/sup&gt;</code>, <code>A = (&amp;pi; / 4) &amp;times; D&lt;sup&gt;2&lt;/sup&gt;</code>, <code>A = C&lt;sup&gt;2&lt;/sup&gt; / (4 &amp;times; &amp;pi;)</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-card step-4">
+    <div class="step-header">
+      <div class="step-title-group">
+        <span class="step-pill">Крок 4</span>
+        <span class="step-name">Коректне застосування спеціальних символів HTML Entities</span>
+      </div>
+      <span class="step-tag">HTML Entities</span>
+    </div>
+    <div class="step-body">
+      <ul class="action-list">
+        <li>Замініть усі складні знаки на мнемонічні коди: число Пі <code>&amp;pi;</code>, знак множення <code>&amp;times;</code> (не латинську літеру «x»!), перетин множин <code>&amp;cap;</code> (<code>A &amp;cap; B</code>), належність множині <code>&amp;isin;</code> (<code>x &amp;isin; A and x &amp;isin; B</code>), знак не дорівнює <code>&amp;ne;</code> (<code>a &amp;ne; 0</code>), математичний мінус <code>&amp;minus;</code>.</li>
+        <li>Додайте розділювальну лінію <code>&lt;hr&gt;</code> та підвал із копірайтом: <code>&lt;p&gt;&amp;copy; 2026 STEP IT Academy &amp;mdash; Web Core Module 1.&lt;/p&gt;</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-card step-5">
+    <div class="step-header">
+      <div class="step-title-group">
+        <span class="step-pill">Крок 5</span>
+        <span class="step-name">Структурування списків властивостей та етапів (&lt;ul&gt; та &lt;ol&gt;)</span>
+      </div>
+      <span class="step-tag">Списки ul / ol / li</span>
+    </div>
+    <div class="step-body">
+      <ul class="action-list">
+        <li><strong>Маркований список (<code>&lt;ul&gt;</code>):</strong> умови для рівнянь (змінна <code>&lt;em&gt;x&lt;/em&gt;</code> — невідоме, коефіцієнти <code>&lt;em&gt;a, b, c&lt;/em&gt;</code> — дійсні числа, обов'язкова умова <code>&lt;em&gt;a&lt;/em&gt; &amp;ne; 0</code>).</li>
+        <li><strong>Нумерований список (<code>&lt;ol&gt;</code>):</strong> 3 етапи розв'язання (1. Обчислити дискримінант D; 2. Визначити кількість коренів за знаком D; 3. Знайти корені x<sub>1</sub> та x<sub>2</sub>).</li>
+        <li><em>Правило:</em> прямими нащадками <code>&lt;ul&gt;</code> та <code>&lt;ol&gt;</code> мають бути виключно теги <code>&lt;li&gt;</code>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step-card step-6">
+    <div class="step-header">
+      <div class="step-title-group">
+        <span class="step-pill">Крок 6</span>
+        <span class="step-name">Офіційна W3C валідація та перевірка через AI-асистента</span>
+      </div>
+      <span class="step-tag">W3C 100% Pass</span>
+    </div>
+    <div class="step-body">
+      <ul class="action-list">
+        <li>Відкрийте сервіс <code>validator.w3.org/nu/</code>, оберіть <strong>Text Input</strong>, скопіюйте повний код <code>index.html</code> і переконайтеся у відсутності червоних помилок. Зелене повідомлення <em>«The document validates according to the specified schema(s).»</em> гарантує вищий бал!</li>
+        <li>Скористайтеся AI-промптом нижче для самоперевірки закриття тегів, сутностей та відступів.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 10-POINT CHECKLIST -->
+  <div class="sec-heading">
+    <span>📋 Чек-ліст самоперевірки домашнього завдання (10 критеріїв)</span>
+    <span style="font-size: 7pt; color: #64748b; font-weight: 600;">Перевір перед відправкою</span>
+  </div>
+  <div class="checklist-grid">
+    <div class="check-item"><strong>[ ] 1. Валідний каркас HTML5:</strong> <code>&lt;!DOCTYPE html&gt;</code> на 1-му рядку, теги <code>html</code>, <code>head</code>, <code>body</code>, відступи вкладеності 2 або 4 пробіли.</div>
+    <div class="check-item"><strong>[ ] 2. Метадані й мова:</strong> атрибут <code>lang="uk"</code>, метатеги <code>charset="UTF-8"</code>, <code>viewport</code> та інформативний <code>&lt;title&gt;</code>.</div>
+    <div class="check-item"><strong>[ ] 3. Єдиний &lt;h1&gt;:</strong> на сторінці є рівно один заголовок <code>&lt;h1&gt;Mathematical formulas&lt;/h1&gt;</code>.</div>
+    <div class="check-item"><strong>[ ] 4. Ієрархія &lt;h2&gt;:</strong> усі 4 блоки (Linear, Quadratic, Circle, Intersection) розмічені через <code>&lt;h2&gt;</code> без перестрибувань.</div>
+    <div class="check-item"><strong>[ ] 5. Верхні індекси &lt;sup&gt;:</strong> степені x², r², D², C², b² оформлені виключно через тег <code>&lt;sup&gt;</code>.</div>
+    <div class="check-item"><strong>[ ] 6. Нижні індекси &lt;sub&gt;:</strong> корені рівняння x₁ та x₂ оформлені через підрядковий індекс <code>&lt;sub&gt;</code>.</div>
+    <div class="check-item"><strong>[ ] 7. HTML Entities:</strong> символи &amp;pi;, &amp;times;, &amp;cap;, &amp;isin;, &amp;ne;, &amp;minus;, &amp;mdash; замінені на мнемонічні коди.</div>
+    <div class="check-item"><strong>[ ] 8. Валідні списки:</strong> присутній маркований <code>&lt;ul&gt;</code> та нумерований <code>&lt;ol&gt;</code>; прямими нащадками є лише <code>&lt;li&gt;</code>.</div>
+    <div class="check-item"><strong>[ ] 9. Семантика та футер:</strong> змінні виділені через <code>&lt;em&gt;</code>, додано розділювач <code>&lt;hr&gt;</code> та копірайт <code>&amp;copy; 2026</code>.</div>
+    <div class="check-item"><strong>[ ] 10. 100% W3C валідація:</strong> 0 помилок (Errors) та 0 попереджень (Warnings) у валідаторі <code>validator.w3.org/nu/</code>.</div>
+  </div>
+
+  <!-- MATH ENTITIES CHEATSHEET -->
+  <div class="sec-heading">
+    <span>📌 Таблиця сутностей (HTML Entities) для математичних формул</span>
+    <span style="font-size: 7pt; color: #64748b; font-weight: 600;">Скопіюй і використовуй у коді</span>
+  </div>
+  <table class="hw-table">
+    <thead>
+      <tr>
+        <th style="width: 10%;">Символ</th>
+        <th style="width: 32%;">Значення / Математичний зміст</th>
+        <th style="width: 18%;">Код сутності</th>
+        <th style="width: 40%;">Приклад у коді HTML5</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>&pi;</strong></td>
+        <td>Число Пі (3.14159...)</td>
+        <td><code>&amp;pi;</code></td>
+        <td><code>&amp;pi; &amp;times; r&lt;sup&gt;2&lt;/sup&gt;</code></td>
+      </tr>
+      <tr>
+        <td><strong>&times;</strong></td>
+        <td>Знак множення</td>
+        <td><code>&amp;times;</code></td>
+        <td><code>4 &amp;times; &amp;pi;</code> (не літера «x»!)</td>
+      </tr>
+      <tr>
+        <td><strong>&cap;</strong></td>
+        <td>Перетин множин (Intersection)</td>
+        <td><code>&amp;cap;</code></td>
+        <td><code>A &amp;cap; B</code></td>
+      </tr>
+      <tr>
+        <td><strong>&isin;</strong></td>
+        <td>Елемент належить множині</td>
+        <td><code>&amp;isin;</code></td>
+        <td><code>x &amp;isin; A and x &amp;isin; B</code></td>
+      </tr>
+      <tr>
+        <td><strong>&ne;</strong></td>
+        <td>Не дорівнює (Not equal)</td>
+        <td><code>&amp;ne;</code></td>
+        <td><code>a &amp;ne; 0</code></td>
+      </tr>
+      <tr>
+        <td><strong>&minus;</strong></td>
+        <td>Математичний знак мінус</td>
+        <td><code>&amp;minus;</code></td>
+        <td><code>b&lt;sup&gt;2&lt;/sup&gt; &amp;minus; 4ac</code></td>
+      </tr>
+      <tr>
+        <td><strong>&mdash;</strong></td>
+        <td>Довге тире</td>
+        <td><code>&amp;mdash;</code></td>
+        <td><code>Діаметр &amp;mdash; це подвійний радіус</code></td>
+      </tr>
+      <tr>
+        <td><strong>&copy;</strong></td>
+        <td>Знак авторського права</td>
+        <td><code>&amp;copy;</code></td>
+        <td><code>&amp;copy; 2026 STEP IT Academy</code></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- AI PROMPT BOX -->
+  <div class="prompt-box">
+    <div class="prompt-title">
+      <span>🤖 Промпт для AI-аудиту домашнього завдання (ChatGPT / Claude / Gemini)</span>
+      <span>Scope Lock • Без CSS</span>
+    </div>Ти — суворий рев'юер верстки за стандартами W3C. Перевір мій HTML-код сторінки "Mathematical formulas":
+1. Чи всі теги закриті та чи немає перехрещень вкладеності (принцип LIFO)?
+2. Чи правильно використано &lt;sup&gt; для степенів і &lt;sub&gt; для індексів x_1 та x_2?
+3. Чи всі спецсимволи (пі, множення, перетин множин, належність, не дорівнює) замінені на HTML Entities?
+4. Чи дотримано семантику (строго один &lt;h1&gt;, логічні &lt;h2&gt;, валідні списки &lt;ul&gt;/&lt;ol&gt; без сторонніх тегів усередині)?
+
+Мій код:
+[ВСТАВТЕ ВАШ КОД СЮДИ]
+
+НЕ пиши CSS-стилі. Спочатку дай оцінку коду за 10-бальною шкалою і перелічи зауваження пунктами.</div>
+
+  <!-- 12-GRADE SCALE TABLE -->
+  <div class="sec-heading">
+    <span>⚖️ Критерії оцінювання домашнього завдання (12-бальна шкала IT STEP)</span>
+    <span style="font-size: 7pt; color: #64748b; font-weight: 600;">Офіційні дескриптори</span>
+  </div>
+  <table class="hw-table">
+    <thead>
+      <tr>
+        <th style="width: 14%;">Бали</th>
+        <th style="width: 24%;">Рівень</th>
+        <th style="width: 62%;">Опис критеріїв виконання</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="score">10–12</td>
+        <td><strong>Відмінно (Mastery)</strong></td>
+        <td>Виконано всі 6 кроків. Повна відповідність 10 пунктам чек-ліста. Валідатор W3C не видає жодної помилки (0 Errors). Ідеально застосовано <code>&lt;sup&gt;</code> для степенів та <code>&lt;sub&gt;</code> для коренів x₁, x₂. Усі спецсимволи замінені на Entities. Акуратні відступи коду.</td>
+      </tr>
+      <tr>
+        <td class="score" style="color: #059669;">7–9</td>
+        <td><strong>Добре (Good)</strong></td>
+        <td>Сторінка побудована правильно, базовий каркас і заголовки присутні. Допущені 1–2 незначні помилки (наприклад, замість <code>&amp;times;</code> введено літеру «x», або пропущено індекси <code>&lt;sub&gt;</code> для коренів), але W3C валідація проходить без критичних помилок.</td>
+      </tr>
+      <tr>
+        <td class="score" style="color: #d97706;">4–6</td>
+        <td><strong>Задовільно (Passing)</strong></td>
+        <td>Документ відкривається у браузері, але є порушення семантики (кілька <code>&lt;h1&gt;</code>, пропущені метатеги), відсутні списки <code>&lt;ul&gt;</code>/<code>&lt;ol&gt;</code> або не замінені спецсимволи. Є помилки у валідаторі W3C.</td>
+      </tr>
+      <tr>
+        <td class="score" style="color: #e11d48;">1–3</td>
+        <td><strong>Потрібно доопрацювати</strong></td>
+        <td>Відсутній каркас HTML5, код написаний суцільним текстом без тегів <code>&lt;p&gt;</code> чи формул, сторінка не проходить валідацію або файл не відкривається.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SUBMISSION RESULT BOX -->
+  <div class="result-box">
+    <strong>📤 Формат здачі роботи:</strong>
+    1) Збережіть файл <code>index.html</code> у папці <code>module-01/practica/task-03-math-formulas/</code>;
+    2) Завантажте файл або посилання на репозиторій у систему дистанційного навчання IT STEP;
+    3) У коментарі напишіть: <em>«Завдання виконано за чек-лістом, перевірено у W3C Validator (0 помилок) та через AI-асистента»</em>.
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Курс: Web Core: Основи HTML5 та CSS3 • STEP IT Academy</span>
+    <span>Модуль 1: Домашнє завдання «Mathematical formulas»</span>
+    <span>Єдиний навчальний трек для груп P62 / P63</span>
+  </div>
+
+</body>
+</html>
