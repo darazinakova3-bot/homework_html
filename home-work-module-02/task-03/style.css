@@ -1,0 +1,51 @@
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  line-height: 1.5;
+  color: rgb(34, 34, 34);
+}
+
+h1 {
+  text-align: center;
+  font-size: 32px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 24px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid rgb(204, 204, 204);
+  margin: 20px 0;
+}
+
+p {
+  font-size: 16px;
+  margin: 15px 0;
+}
+
+code {
+  color: rgb(160, 82, 82);
+  background-color: transparent;
+  font-family: monospace;
+}
+
+pre {
+  background-color: rgb(244, 244, 244);
+  padding: 20px;
+  overflow-x: auto;
+}
+
+pre code {
+  color: rgb(160, 82, 82);
+  background-color: transparent;
+  padding: 0;
+}
+
+span {
+  text-decoration: underline dotted;
+}
