@@ -50,6 +50,7 @@ II. Markup
    1. Elements
       a. Element examples
       b. Attributes
+
    2. Character and entity references
    3. Data types
    4. Document type declaration

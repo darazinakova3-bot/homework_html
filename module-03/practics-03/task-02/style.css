@@ -1,0 +1,9 @@
+h1 {
+  color: rgb(8, 8, 59);
+}
+
+.main-list {
+  list-style-type: upper-roman;
+  font-weight: bold;
+  color: rgb(86, 86, 143);
+}
