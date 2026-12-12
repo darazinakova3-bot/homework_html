@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 900px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: "Rubik", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: hsl(0, 0%, 100%);
+  background-color: hsl(226, 43%, 10%);
+}
+
+img {
+  display: block;
+}
+
+a {
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+.dashboard {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  max-width: 1110px;
+}
+
+.profile {
+  width: 255px;
+  background-color: hsl(235, 46%, 20%);
+  border-radius: 15px;
+}
+
+.profile-top {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 32px;
+  background-color: hsl(246, 80%, 60%);
+  border-radius: 15px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border: 3px solid hsl(0, 0%, 100%);
+  border-radius: 50%;
+}
+
+.report {
+  font-size: 15px;
+  color: hsl(236, 100%, 87%);
+}
+
+.name {
+  margin-top: 8px;
+  font-size: 40px;
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.period {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 28px 32px;
+}
+
+.period a {
+  font-size: 18px;
+  color: hsl(235, 45%, 61%);
+}
+
+.period a:hover,
+.period a.active {
+  color: hsl(0, 0%, 100%);
+}
+
+.cards {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 30%;
+}
+
+.card-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80px;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.card-icon {
+  position: absolute;
+  top: -4px;
+  right: 15px;
+  width: 78px;
+}
+
+.work {
+  background-color: hsl(15, 100%, 70%);
+}
+
+.play {
+  background-color: hsl(195, 74%, 62%);
+}
+
+.study {
+  background-color: hsl(348, 100%, 68%);
+}
+
+.exercise {
+  background-color: hsl(145, 58%, 55%);
+}
+
+.social {
+  background-color: hsl(264, 64%, 52%);
+}
+
+.self-care {
+  background-color: hsl(43, 84%, 65%);
+}
+
+.card-content {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 36px;
+  padding: 28px 30px;
+  background-color: hsl(235, 46%, 20%);
+  border-radius: 15px;
+}
+
+.card-content:hover {
+  background-color: hsl(235, 46%, 33%);
+  cursor: pointer;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.card-title {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.hours {
+  font-size: 56px;
+  font-weight: 300;
+  line-height: 1.1;
+}
+
+.last-week {
+  margin-top: 10px;
+  font-size: 15px;
+  color: hsl(236, 100%, 87%);
+}
+
+@media (max-width: 800px) {
+  .dashboard {
+    flex-direction: column;
+    max-width: 400px;
+    gap: 24px;
+  }
+
+  .profile {
+    width: 100%;
+  }
+
+  .profile-top {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .name {
+    margin-top: 4px;
+    font-size: 24px;
+  }
+
+  .period {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 20px 32px;
+  }
+
+  .cards {
+    flex: none;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .card-content {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px;
+  }
+
+  .card-header {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .hours {
+    font-size: 32px;
+  }
+
+  .last-week {
+    margin-top: 0;
+  }
+}
