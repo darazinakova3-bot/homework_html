@@ -1,0 +1,139 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --very-dark-magenta: hsl(300, 43%, 22%);
+  --soft-pink: hsl(333, 80%, 67%);
+  --dark-grayish-magenta: hsl(303, 10%, 53%);
+  --light-grayish-magenta: hsl(300, 24%, 96%);
+  --white: hsl(0, 0%, 100%);
+}
+
+body {
+  min-height: 100%;
+  font-family: "League Spartan", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  background-color: var(--white);
+  background-image:
+    url("images/bg-pattern-top-desktop.svg"),
+    url("images/bg-pattern-bottom-desktop.svg");
+}
+
+.container {
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: 100px 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 70px;
+}
+
+.intro {
+  max-width: 445px;
+}
+
+.title {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--very-dark-magenta);
+}
+
+.text {
+  margin-top: 20px;
+  line-height: 1.6;
+  color: var(--dark-grayish-magenta);
+}
+
+.ratings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+}
+
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 24px;
+  background-color: var(--light-grayish-magenta);
+  border-radius: 6px;
+}
+
+.rating-2 {
+  margin-left: 40px;
+}
+
+.rating-3 {
+  margin-left: 80px;
+}
+
+.stars {
+  width: 20px;
+  height: 20px;
+}
+
+.rating-text {
+  margin-left: 12px;
+  font-weight: 700;
+  color: var(--very-dark-magenta);
+}
+
+.reviews {
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.review {
+  flex: 1;
+  padding: 32px;
+  color: var(--white);
+  background-color: var(--very-dark-magenta);
+  border-radius: 8px;
+}
+
+.review-2 {
+  margin-top: 24px;
+}
+
+.review-3 {
+  margin-top: 48px;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.status {
+  color: var(--soft-pink);
+}
+
+.quote {
+  line-height: 1.6;
+  color: var(--white);
+  opacity: 0.8;
+}

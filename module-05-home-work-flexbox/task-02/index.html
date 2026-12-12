@@ -1,12 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>task 02</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
+    <main class="card">
+      <section class="result">
+        <h2 class="result-title">Your Result</h2>
+
+        <div class="circle">
+          <p class="circle-number">76</p>
+          <p class="circle-text">of 100</p>
+        </div>
+
+        <h3 class="result-message">Great</h3>
+        <p class="result-text">
+          You scored higher than 65% of the people who have taken these tests.
+        </p>
+      </section>
+
+      <section class="summary">
+        <h2 class="summary-title">Summary</h2>
+
+        <ul class="categories">
+          <li class="category category-reaction">
+            <div class="category-name">
+              <img src="images/icon-reaction.svg" alt="" />
+              <span>Reaction</span>
+            </div>
+            <p class="score"><span class="score-number">80</span> / 100</p>
+          </li>
+
+          <li class="category category-memory">
+            <div class="category-name">
+              <img src="images/icon-memory.svg" alt="" />
+              <span>Memory</span>
+            </div>
+            <p class="score"><span class="score-number">92</span> / 100</p>
+          </li>
+
+          <li class="category category-verbal">
+            <div class="category-name">
+              <img src="images/icon-verbal.svg" alt="" />
+              <span>Verbal</span>
+            </div>
+            <p class="score"><span class="score-number">61</span> / 100</p>
+          </li>
+
+          <li class="category category-visual">
+            <div class="category-name">
+              <img src="images/icon-visual.svg" alt="" />
+              <span>Visual</span>
+            </div>
+            <p class="score"><span class="score-number">72</span> / 100</p>
+          </li>
+        </ul>
+
+        <button class="button" type="button">Continue</button>
+      </section>
+    </main>
     <!-- 
   Your Result
   76
